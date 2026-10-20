@@ -1,25 +1,23 @@
 # belentani-java-platform
 
-Esqueleto de backend Java: entidades JPA, capas de seguridad y plano de microservicios.
+Esqueleto de backend Java: entidades JPA, capas de configuración y plano de microservicios.
 
-## Que es
+## Qué es
 
-Un **plano de arquitectura**, no un servicio en produccion. Define como se organizaria un
-backend empresarial en Java: modelo de datos con JPA, separacion de capas de seguridad y una
-propuesta de division en microservicios.
-
-## Estado real
-
-El repositorio es pequeno (~15 KB) y contiene `pom.xml` mas el arbol `src`. Es un punto de
-partida para construir encima, y asi conviene tratarlo.
+Un plano de arquitectura para construir encima. Incluye un modelo de datos JPA y una propuesta
+de capas; no contiene todavía controladores ni un servicio listo para producción.
 
 ## Arranque
 
+Requiere Java 17 y Maven.
+
 ```bash
-mvn clean install
+mvn clean verify
 mvn spring-boot:run
 ```
 
+`mvn clean verify` compila el proyecto y ejecuta las pruebas.
+
 ## Licencia
 
-Sin licencia declarada.
+MIT — consulta [LICENSE](LICENSE).
