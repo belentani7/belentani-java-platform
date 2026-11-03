@@ -1,0 +1,27 @@
+---
+alwaysApply: true
+description: Reglas globales del ecosistema belentani7 para belentani-java-platform
+globs:
+  - '**/*'
+---
+
+# Reglas globales — belentani-java-platform (Cursor / AGENTS.md)
+
+## Siempre (Always Apply)
+
+- No commitear secretos, API keys, tokens ni credenciales. Usar `application.properties`/variables de entorno y nunca `.env` con valores reales.
+- Ejecutar `gitleaks` antes de cada push (config en `.gitleaks.toml`).
+- CODEOWNERS: `@belentani7` revisión requerida en cada PR.
+- Convenciones de commit: `type(scope): summary` (feat, fix, docs, chore, refactor, test, perf, style).
+- Cambios reversibles, uno a uno. No romper el working tree.
+
+## Por tipo de archivo
+
+- `**/*.java` — Java 17 + Spring Boot: inyección de dependencias (@Repository/@Service/@Controller), `async`/`@EnableAsync`, consultas tipo LINQ (JPQL / Spring Data derived queries), pruebas con `spring-boot-starter-test` (JUnit 5), tipos fuertes, validación (`spring-boot-starter-validation`).
+- `**/*.html` — Impeccable (si se añaden vistas): sin gradient text, sin side-stripe borders, sin eyebrow en cada sección, hero heading <= 6rem, `focus-visible`, `lang`, viewport, touch targets >= 44px, estados vacío/error/carga.
+- `pom.xml` — Dependencias declaradas, versiones gestionadas por `spring-boot-starter-parent`, no incluir secretos.
+
+## Nested AGENTS.md
+
+- `AGENTS.md` en raíz: reglas globales del proyecto.
+- `src/main/java/com/belentani/platform/AGENTS.md`: reglas específicas del backend (opcional, anidadas).
