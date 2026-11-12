@@ -23,3 +23,7 @@ mvn spring-boot:run
 ## Licencia
 
 Sin licencia declarada.
+
+
+## Producto
+Véase `plataforma/OFERTA.md`, `plataforma/precios.json`, `plataforma/ONEPAGER.md`.
