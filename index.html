@@ -1,83 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>belentani-java-platform — Repositorio belentani-java-platform — parte del ecosistema Belentani</title>
-  <meta name="description" content="Repositorio belentani-java-platform — parte del ecosistema Belentani">
-  <link rel="stylesheet" href="hero.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Plano backend Java y Spring del ecosistema Belentani.">
+  <title>Belentani Java Platform · Belentani</title>
+  <link rel="stylesheet" href="./hero.css">
+  <link rel="manifest" href="./manifest.webmanifest">
   <meta name="theme-color" content="#0ea5e9">
-  <link rel="manifest" href="/manifest.webmanifest">
-  <script defer src="hero.js"></script>
+  <script defer src="./hero.js"></script>
+  <style>
+    :root { color-scheme: dark; }
+    .platform-nav { display:flex; gap:1rem; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+    .platform-nav a { text-decoration:none; }
+    .platform-links { display:flex; gap:.75rem; flex-wrap:wrap; list-style:none; padding:0; margin:0; }
+    .platform-links a { color:inherit; opacity:.86; }
+    .platform-links a:hover, .platform-links a:focus-visible { opacity:1; color:#7dd3fc; }
+    .eyebrow { color:#7dd3fc; text-transform:uppercase; letter-spacing:.16em; font-size:.72rem; font-weight:700; }
+    .stack-list { display:flex; gap:.7rem; flex-wrap:wrap; justify-content:center; list-style:none; padding:0; }
+    .stack-list li { padding:.55rem .9rem; border:1px solid rgba(125,211,252,.3); border-radius:999px; color:#bae6fd; }
+    .card p { color:rgba(255,255,255,.72); }
+    .repo-link { color:#7dd3fc; }
+  </style>
 </head>
 <body>
-  <nav class="nav">
-    <a href="#" class="logo">belentani-java-platform</a>
-    <ul class="nav-links">
-      <li><a href="#features">Características</a></li>
-      <li><a href="#stack">Stack</a></li>
-      <li><a href="#about">Acerca de</a></li>
+  <nav class="nav platform-nav" aria-label="Navegación principal">
+    <a href="https://www.belentani.es/" class="logo">belentani</a>
+    <ul class="platform-links">
+      <li><a href="https://www.belentani.es/ai-lab">AI Lab</a></li>
+      <li><a href="https://www.belentani.es/">Plataforma</a></li>
+      <li><a href="https://github.com/belentani7/belentani-java-platform">Código</a></li>
     </ul>
-    <a href="#" class="cta">Empezar</a>
   </nav>
 
-  <section class="hero">
-    <div class="hero-canvas-wrapper">
-      <canvas id="hero-canvas"></canvas>
-    </div>
-    <div class="hero-overlay">
-      <h1>belentani-java-platform</h1>
-      <p>Repositorio belentani-java-platform — parte del ecosistema Belentani</p>
-      <div class="hero-actions">
-        <a href="#features" class="btn-primary">Ver características</a>
-        <a href="#stack" class="btn-secondary">Ver stack</a>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-canvas-wrapper"><canvas id="hero-canvas" aria-hidden="true"></canvas></div>
+      <div class="hero-overlay">
+        <div class="eyebrow">platform architecture · java / spring</div>
+        <h1 id="hero-title">belentani java platform</h1>
+        <p>Plano de backend empresarial para entidades, seguridad, capas de dominio y futuras fronteras de servicio.</p>
+        <div class="hero-actions">
+          <a href="#architecture" class="btn-primary">Ver arquitectura</a>
+          <a href="https://www.belentani.es/ai-lab" class="btn-secondary">Volver al AI Lab</a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="features">
-    <h2>Características</h2>
-    <p>Producto completo con landing page hero, shader WebGL animado, y stack moderno listo para producción.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>🚀 Hero con Shader WebGL</h3>
-        <p>Fondo animado con FBM (Fractal Brownian Motion), parallax de ratón y modo de bajo consumo.</p>
+    <section class="section" id="architecture">
+      <h2>Arquitectura base</h2>
+      <p>Un punto de partida verificable para construir servicios Java sin fingir que el backend ya está desplegado.</p>
+      <div class="grid">
+        <article class="card"><h3>Dominio</h3><p>Entidades y límites de negocio preparados para crecer con una separación clara de responsabilidades.</p></article>
+        <article class="card"><h3>Seguridad</h3><p>La seguridad se trata como una capa explícita, aislada del modelo y de los adaptadores de entrada.</p></article>
+        <article class="card"><h3>Servicios</h3><p>El plano permite evolucionar hacia microservicios cuando exista una necesidad real, no por decoración.</p></article>
+        <article class="card"><h3>Contrato</h3><p>Maven, pruebas y configuración reproducible para que cada avance se pueda comprobar antes de publicarlo.</p></article>
       </div>
-      <div class="card">
-        <h3>📱 Responsive</h3>
-        <p>Diseño adaptable a móvil, tableta y desktop con Tailwind CSS.</p>
-      </div>
-      <div class="card">
-        <h3>⚡ Rápido</h3>
-        <p>Sin dependencias pesadas para el hero. Carga instantánea y DPR limitado.</p>
-      </div>
-      <div class="card">
-        <h3>🔒 Seguro</h3>
-        <p>Sin secretos hardcodeados. Variables de entorno para claves sensibles.</p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="stack">
-    <h2>Stack Tecnológico</h2>
-    <p>Tecnologías utilizadas en este repositorio.</p>
-    <ul class="stack-list">
-      
-    </ul>
-  </section>
+    <section class="section" id="stack">
+      <h2>Stack</h2>
+      <ul class="stack-list">
+        <li>Java</li><li>Spring Boot</li><li>Maven</li><li>JPA</li><li>MapStruct</li><li>JUnit</li>
+      </ul>
+    </section>
 
-  <section class="section" id="about">
-    <h2>Acerca de belentani-java-platform</h2>
-    <p>Este repositorio forma parte del ecosistema Belentani. Código abierto bajo licencia MIT. Documentación completa y tests incluidos.</p>
-  </section>
+    <section class="section" id="about">
+      <h2>Estado</h2>
+      <p>Este repositorio es un plano backend, no un servicio de producción. La experiencia pública y la navegación viven en la plataforma Belentani.</p>
+      <p><a class="repo-link" href="https://github.com/belentani7/belentani-java-platform">Abrir repositorio en GitHub ↗</a></p>
+    </section>
+  </main>
 
-  <footer>
-    <p>© 2026 belentani-java-platform — Parte del ecosistema Belentani / NOIACORE</p>
-  </footer>
-
+  <footer><p>© 2026 Belentani · Java Platform · integrado en <a href="https://www.belentani.es/">www.belentani.es</a></p></footer>
   <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      window.initHeroShader('hero-canvas', '#0ea5e9', '#7c3aed');
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.initHeroShader) window.initHeroShader("hero-canvas", "#0ea5e9", "#7c3aed");
     });
   </script>
 </body>
