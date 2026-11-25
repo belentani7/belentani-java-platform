@@ -59,7 +59,7 @@ public class Analytics {
     @Column(columnDefinition = "TEXT")
     private String metadata;
 
-    @Column
+    @Column(name = "metric_value")
     private Integer value;
 
     @Column(length = 50)

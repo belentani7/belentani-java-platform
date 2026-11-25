@@ -33,10 +33,10 @@ public class UserPreference {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @Column(nullable = false, length = 100)
+    @Column(name = "preference_key", nullable = false, length = 100)
     private String key;
 
-    @Column(nullable = false, columnDefinition = "TEXT")
+    @Column(name = "preference_value", nullable = false, columnDefinition = "TEXT")
     private String value;
 
     @Column(length = 50)
