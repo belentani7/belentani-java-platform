@@ -1,20 +1,13 @@
 package com.belentani.platform.config;
 
+import java.util.List;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.web.filter.CorsFilter;
 
-import java.util.Arrays;
-
-/**
- * Configuración CORS para la plataforma Belentani.
- * Permite acceso desde dominios autorizados.
- * 
- * @author Pedro Belentani
- * @version 1.0.0
- */
 @Configuration
 public class CorsConfig {
 
@@ -22,18 +15,19 @@ public class CorsConfig {
     public CorsFilter corsFilter() {
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         CorsConfiguration config = new CorsConfiguration();
-        
+
         config.setAllowCredentials(true);
-        config.setAllowedOrigins(Arrays.asList(
+        config.setAllowedOrigins(List.of(
             "http://localhost:3000",
             "http://localhost:8080",
+            "https://belentani.es",
+            "https://www.belentani.es",
             "https://belentani.com",
             "https://www.belentani.com",
             "https://judas.belentani.com",
             "https://manosabiertas.belentani.com"
         ));
-        
-        config.setAllowedHeaders(Arrays.asList(
+        config.setAllowedHeaders(List.of(
             "Origin",
             "Content-Type",
             "Accept",
@@ -42,8 +36,7 @@ public class CorsConfig {
             "Access-Control-Request-Method",
             "Access-Control-Request-Headers"
         ));
-        
-        config.setAllowedMethods(Arrays.asList(
+        config.setAllowedMethods(List.of(
             "GET",
             "POST",
             "PUT",
@@ -51,9 +44,8 @@ public class CorsConfig {
             "OPTIONS",
             "PATCH"
         ));
-        
         config.setMaxAge(3600L);
-        
+
         source.registerCorsConfiguration("/api/**", config);
         return new CorsFilter(source);
     }
