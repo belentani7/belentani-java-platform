@@ -12,3 +12,5 @@ htmlcov/
 playwright-report/
 
 /target/
+
+*.class

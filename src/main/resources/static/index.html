@@ -1,1 +1,56 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BELENTANI | Java Platform</title><link rel="stylesheet" href="styles.css"></head><body><main><p class="kicker">BELENTANI / ENGINEERING</p><h1>Java Platform</h1><p>Explore the available educational products. This public catalog is read-only.</p><label for="q">Search products</label><input type="search" id="q"><p role="status" id="status">Loading catalog?</p><section id="catalog" aria-label="Products"></section><noscript><a href="https://open-school-sage.vercel.app/cursos.html">Open School</a> ? <a href="https://belentani7.github.io/secure-t/">Secure T</a></noscript></main><script src="app.js" defer></script></body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>BELENTANI // Plataforma de Productos & Ecosistema Java</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <span class="brand">BELENTANI <span class="highlight">/ ENGINEERING</span></span>
+      <span class="runtime-badge">Java 21 LTS · Spring Boot 3.2</span>
+    </div>
+  </header>
+
+  <main class="main">
+    <p class="kicker">ECOSISTEMA INTEGRAL DE PRODUCCIÓN</p>
+    <h1 class="title">Plataforma Belentani</h1>
+    <p class="subtitle">
+      Catálogo público unificado de aplicaciones, arquitecturas sonoras 432 Hz, ciberseguridad y pasarelas de IA autónomas.
+    </p>
+
+    <div class="search-bar">
+      <label for="q" class="sr-only">Buscar en el ecosistema</label>
+      <input type="search" id="q" placeholder="Buscar productos, álbumes o arquitecturas (ej: gospel, judas, secure-t)..." autocomplete="off">
+    </div>
+
+    <div class="status-bar">
+      <p role="status" id="status" class="status-text">Cargando catálogo...</p>
+      <span class="contact-pill">Contacto: belentani7studio@proton.com</span>
+    </div>
+
+    <section id="catalog" class="catalog-grid" aria-label="Productos Belentani">
+      <!-- Inyectado dinámicamente -->
+    </section>
+
+    <noscript>
+      <div class="noscript-links">
+        <a href="https://open-school-sage.vercel.app/cursos.html">Open School</a>
+        <a href="https://belentani7.github.io/secure-t/">Secure-T</a>
+        <a href="https://belentani.es">Belentani Studio</a>
+      </div>
+    </noscript>
+  </main>
+
+  <footer class="footer">
+    <p>BELENTANI STUDIOS © 2026 · Todos los derechos reservados · Ingeniería de Software, Ciberseguridad y Sonido 432 Hz</p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
