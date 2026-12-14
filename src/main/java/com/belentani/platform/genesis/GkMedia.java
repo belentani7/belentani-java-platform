@@ -34,6 +34,12 @@ public final class GkMedia {
             throw new IllegalArgumentException("Invalid PCM format");
         return Math.multiplyExact(Math.multiplyExact(frames, channels), bits / 8L);
     }
+    /** Same render-scale formula as the browser GK runtime. */
+    public static double renderScale(int width, int height, double dpr, long maxPixels) {
+        if (width <= 0 || height <= 0 || !Double.isFinite(dpr) || dpr <= 0 || maxPixels <= 0)
+            throw new IllegalArgumentException("Invalid render budget");
+        return Math.min(dpr, Math.sqrt(maxPixels / ((double) width * height)));
+    }
     public static long textureBytes(int width, int height, int bpp, boolean mipmaps) {
         if (width <= 0 || height <= 0 || bpp <= 0) throw new IllegalArgumentException("Invalid texture");
         long total = 0;

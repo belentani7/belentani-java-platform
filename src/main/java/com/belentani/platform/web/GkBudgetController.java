@@ -15,6 +15,16 @@ public class GkBudgetController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid PCM budget");
         }
     }
+    public record RenderScale(double scale) {}
+    @GetMapping("/render")
+    public RenderScale render(@RequestParam int width, @RequestParam int height,
+                              @RequestParam(defaultValue="1.5") double dpr,
+                              @RequestParam(defaultValue="2073600") long maxPixels) {
+        try { return new RenderScale(GkMedia.renderScale(width, height, dpr, maxPixels)); }
+        catch (IllegalArgumentException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid render budget");
+        }
+    }
     @GetMapping("/texture")
     public Budget texture(@RequestParam int width, @RequestParam int height,
                           @RequestParam(defaultValue="4") int bpp,
