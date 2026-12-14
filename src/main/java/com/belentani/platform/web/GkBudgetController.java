@@ -24,4 +24,18 @@ public class GkBudgetController {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid texture budget");
         }
     }
+
+    @GetMapping("/texture-compressed")
+    public Budget compressedTexture(@RequestParam int width, @RequestParam int height,
+                                    @RequestParam(defaultValue="4") int blockWidth,
+                                    @RequestParam(defaultValue="4") int blockHeight,
+                                    @RequestParam(defaultValue="16") int bytesPerBlock,
+                                    @RequestParam(defaultValue="false") boolean mipmaps) {
+        try {
+            return new Budget(GkMedia.compressedTextureBytes(width, height, blockWidth,
+                    blockHeight, bytesPerBlock, mipmaps));
+        } catch (IllegalArgumentException | ArithmeticException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid compressed texture budget");
+        }
+    }
 }

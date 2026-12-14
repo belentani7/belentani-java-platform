@@ -16,4 +16,20 @@ class GkMediaTest {
         assertEquals("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",asset.sha256());
         assertThrows(java.io.IOException.class,()->GkMedia.inspect(root,Path.of("../outside")));
     }
+
+    @Test void compressedOddDimensions() {
+        assertEquals(96, GkMedia.compressedTextureBytes(9, 5, 4, 4, 16, false));
+        assertEquals(144, GkMedia.compressedTextureBytes(9, 5, 4, 4, 16, true));
+    }
+    @Test void compressedSmallMips() {
+        assertEquals(24, GkMedia.compressedTextureBytes(4, 4, 4, 4, 8, true));
+        assertEquals(16, GkMedia.compressedTextureBytes(1, 1, 6, 6, 16, true));
+    }
+    @Test void compressedInvalidOrOverflow() {
+        assertThrows(IllegalArgumentException.class,
+                () -> GkMedia.compressedTextureBytes(1, 1, 0, 4, 16, true));
+        assertThrows(ArithmeticException.class,
+                () -> GkMedia.compressedTextureBytes(Integer.MAX_VALUE, Integer.MAX_VALUE,
+                        1, 1, Integer.MAX_VALUE, false));
+    }
 }
