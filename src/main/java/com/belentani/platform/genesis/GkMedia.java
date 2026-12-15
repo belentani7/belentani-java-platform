@@ -50,4 +50,20 @@ public final class GkMedia {
             height = Math.max(1, height / 2);
         }
     }
+
+    /** GPU block-compressed texture payload, including complete edge blocks and optional mip chain. */
+    public static long compressedTextureBytes(int width, int height, int blockWidth,
+                                               int blockHeight, int bytesPerBlock, boolean mipmaps) {
+        if (width <= 0 || height <= 0 || blockWidth <= 0 || blockHeight <= 0 || bytesPerBlock <= 0)
+            throw new IllegalArgumentException("Invalid compressed texture");
+        long total = 0;
+        for (;;) {
+            long columns = ((long) width + blockWidth - 1) / blockWidth;
+            long rows = ((long) height + blockHeight - 1) / blockHeight;
+            total = Math.addExact(total, Math.multiplyExact(Math.multiplyExact(columns, rows), bytesPerBlock));
+            if (!mipmaps || (width == 1 && height == 1)) return total;
+            width = Math.max(1, width / 2);
+            height = Math.max(1, height / 2);
+        }
+    }
 }
