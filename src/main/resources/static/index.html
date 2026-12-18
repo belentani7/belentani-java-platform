@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<style>:root { --bg: #090D16; --accent: #00FF9D; --accent2: #FF0055; } body { background-color: var(--bg) !important; color: #f0f0f0 !important; font-family: system-ui, -apple-system, sans-serif; }</style><!-- BELENTANI HYPERGL -->
+
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="X-Content-Type-Options" content="nosniff">
-  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+  
+  
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>BELENTANI // Plataforma de Productos & Ecosistema Java</title>
 <meta name='description' content="index — BELENTANI" />
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Saltar al catálogo</a>
   <header class="header">
     <div class="header-inner">
       <span class="brand">BELENTANI <span class="highlight">/ ENGINEERING</span></span>
@@ -19,7 +20,7 @@
     </div>
   </header>
 
-  <main class="main">
+  <main class="main" id="main">
     <p class="kicker">ECOSISTEMA INTEGRAL DE PRODUCCIÓN</p>
     <h1 class="title">Plataforma Belentani</h1>
     <p class="subtitle">
@@ -33,10 +34,11 @@
 
     <div class="status-bar">
       <p role="status" id="status" class="status-text">Cargando catálogo...</p>
+      <button id="retry" type="button" class="retry-button" hidden>Reintentar conexión</button>
       <span class="contact-pill">Contacto: belentani7studio@proton.com</span>
     </div>
 
-    <section id="catalog" class="catalog-grid" aria-label="Productos Belentani">
+    <section id="catalog" class="catalog-grid" aria-label="Productos Belentani" aria-busy="true">
       <!-- Inyectado dinámicamente -->
     </section>
 
@@ -55,6 +57,6 @@
 
   <script src="app.js" defer></script>
 
-<div style="position:fixed;bottom:20px;right:20px;background:#090D16;border:1px solid #00FF9D;color:#f0f0f0;padding:12px 18px;border-radius:12px;font-family:system-ui,sans-serif;z-index:99999;box-shadow:0 8px 32px rgba(0,255,157,0.2);display:flex;align-items:center;gap:12px;"><div style="width:10px;height:10px;background:#00FF9D;border-radius:50%;box-shadow:0 0 10px #00FF9D;"></div><span style="font-size:13px;font-weight:600;">BELENTANI MAX+ | Tutor IA & Terminal</span></div>
+<aside class="module-note" aria-label="Módulo integrado">BELENTANI MAX+ · Tutor IA &amp; Terminal (consulta su disponibilidad en el catálogo)</aside>
 </body>
 </html>
