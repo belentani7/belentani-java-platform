@@ -1,6 +1,11 @@
 package com.belentani.platform.web;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class CatalogControllerTest {
@@ -25,5 +30,30 @@ class CatalogControllerTest {
     @Test void returnsImmutableResults() {
         assertThrows(UnsupportedOperationException.class, () -> controller.catalog("").clear());
         assertThrows(UnsupportedOperationException.class, () -> controller.catalog("judas").clear());
+    }
+
+    @Test void exposesCatalogAsJsonOverHttp() throws Exception {
+        MockMvc mvc = MockMvcBuilders.standaloneSetup(controller).build();
+        mvc.perform(get("/api/v1/catalog").accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
+                .andExpect(jsonPath("$.length()").value(6))
+                .andExpect(jsonPath("$[0].id").value("judas-experience"))
+                .andExpect(jsonPath("$[0].name").isString())
+                .andExpect(jsonPath("$[0].category").isString())
+                .andExpect(jsonPath("$[0].description").isString())
+                .andExpect(jsonPath("$[0].url").isString())
+                .andExpect(jsonPath("$[0].badge").isString());
+    }
+
+    @Test void exposesFilteredAndEmptyResultsOverHttp() throws Exception {
+        MockMvc mvc = MockMvcBuilders.standaloneSetup(controller).build();
+        mvc.perform(get("/api/v1/catalog").param("q", "EDUCACION TECNOLOGICA"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].id").value("open-school"));
+        mvc.perform(get("/api/v1/catalog").param("q", "unavailable"))
+                .andExpect(status().isOk())
+                .andExpect(content().json("[]"));
     }
 }
