@@ -1,6 +1,8 @@
 package com.belentani.platform.web;
 
+import java.text.Normalizer;
 import java.util.List;
+import java.util.regex.Pattern;
 import java.util.Locale;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,7 +14,6 @@ import org.springframework.web.bind.annotation.*;
  */
 @RestController
 @RequestMapping("/api/v1")
-@CrossOrigin(origins = "*")
 public class CatalogController {
 
     public record Product(
@@ -75,16 +76,22 @@ public class CatalogController {
         )
     );
 
+    private static final Pattern MARKS = Pattern.compile("\\p{M}+");
+
+    private static String normalize(String value) {
+        return MARKS.matcher(Normalizer.normalize(value, Normalizer.Form.NFD))
+                .replaceAll("").toLowerCase(Locale.ROOT).strip();
+    }
+
     @GetMapping("/catalog")
     public List<Product> catalog(@RequestParam(defaultValue = "") String q) {
-        String term = q.strip().toLowerCase(Locale.ROOT);
+        String term = normalize(q == null ? "" : q);
         if (term.isEmpty()) {
             return PRODUCTS;
         }
         return PRODUCTS.stream()
-                .filter(p -> (p.id() + " " + p.name() + " " + p.category() + " " + p.description() + " " + p.badge())
-                        .toLowerCase(Locale.ROOT)
-                        .contains(term))
+                .filter(p -> normalize(String.join(" ", p.id(), p.name(), p.category(),
+                        p.description(), p.badge())).contains(term))
                 .toList();
     }
 }
