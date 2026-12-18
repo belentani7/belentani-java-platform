@@ -15,3 +15,7 @@ jobs:
           java-version: '21'
           cache: maven
       - run: mvn -B -q verify
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node src/test/catalog-browser.test.cjs

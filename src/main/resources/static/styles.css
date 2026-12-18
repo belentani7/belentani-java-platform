@@ -148,7 +148,7 @@ body {
 
 .catalog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 1.5rem;
 }
 
@@ -220,11 +220,6 @@ body {
   transition: color 0.2s;
 }
 
-.card-link-unavailable {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-}
-
 .card-link:hover {
   color: #fff;
   text-decoration: underline;
@@ -247,3 +242,17 @@ body {
   font-size: 0.8rem;
   color: var(--text-muted);
 }
+
+/* Accessible, responsive catalog; no external dependencies. */
+.main { width: min(100%, 1100px); }
+.header-inner, .card-top, .noscript-links { flex-wrap: wrap; gap: .75rem; }
+.card, .card-title, .card-desc { min-width: 0; overflow-wrap: anywhere; }
+.card-link, .retry-button { min-height: 44px; align-items: center; }
+.retry-button { font: inherit; color: var(--text-main); background: #141722; border: 1px solid var(--accent-cyan); border-radius: 8px; padding: .5rem .85rem; cursor: pointer; }
+.retry-button[hidden] { display: none; }
+:focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 4px; }
+.skip-link { position: absolute; left: 1rem; top: -8rem; z-index: 30; color: var(--bg-dark); background: var(--accent-cyan); padding: .75rem 1rem; }
+.skip-link:focus { top: 1rem; }
+.module-note { padding: .8rem 1.5rem; color: var(--text-muted); text-align: center; font-size: .8rem; }
+@media (max-width: 480px) { .header, .main { padding-inline: 1rem; } .main { margin-block: 2rem; } .card { padding: 1.15rem; } .header { position: static; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } .card:hover { transform: none; } }
