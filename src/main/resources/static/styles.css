@@ -220,6 +220,11 @@ body {
   transition: color 0.2s;
 }
 
+.card-link-unavailable {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
 .card-link:hover {
   color: #fff;
   text-decoration: underline;

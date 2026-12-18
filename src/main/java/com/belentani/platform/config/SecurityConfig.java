@@ -6,6 +6,6 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 public class SecurityConfig {
  @Bean SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-  return http.authorizeHttpRequests(a -> a.requestMatchers(HttpMethod.GET, "/", "/index.html", "/styles.css", "/app.js", "/api/v1/catalog", "/api/v1/media-budget/pcm", "/api/v1/media-budget/texture", "/actuator/health").permitAll().anyRequest().denyAll()).build();
+  return http.authorizeHttpRequests(a -> a.requestMatchers(HttpMethod.GET, "/", "/index.html", "/styles.css", "/app.js", "/api/v1/catalog", "/api/v1/media-budget/pcm", "/api/v1/media-budget/texture", "/api/v1/media-budget/render", "/api/v1/media-budget/texture-compressed", "/actuator/health").permitAll().anyRequest().denyAll()).build();
  }
 }

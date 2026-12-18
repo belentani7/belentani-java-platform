@@ -2,12 +2,26 @@ const q = document.querySelector('#q');
 const target = document.querySelector('#catalog');
 const status = document.querySelector('#status');
 let products = [];
+let offline = false;
+let loaded = false;
+const normalize = value => String(value ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim();
+const safeUrl = value => {
+  try {
+    const url = new URL(value);
+    const loopback = host => ['localhost', '127.0.0.1', '[::1]'].includes(host);
+    if (url.username || url.password) return null;
+    if (loopback(url.hostname) && !loopback(location.hostname)) return null;
+    if (url.protocol === 'https:' || (url.protocol === 'http:' && loopback(url.hostname))) return url.href;
+  } catch {}
+  return null;
+};
 
 function render() {
+  if (!loaded) return;
   target.replaceChildren();
-  const term = q.value.toLowerCase().trim();
+  const term = normalize(q.value);
   const matches = products.filter(p => 
-    [p.name, p.description, p.id, p.category, p.badge].join(' ').toLowerCase().includes(term)
+    normalize([p.name, p.description, p.id, p.category, p.badge].join(' ')).includes(term)
   );
 
   if (matches.length === 0) {
@@ -15,7 +29,7 @@ function render() {
     emptyMsg.className = 'status-text';
     emptyMsg.textContent = 'No se encontraron productos coincidentes.';
     target.append(emptyMsg);
-    status.textContent = '0 resultados';
+    status.textContent = offline ? '0 resultados · catálogo de respaldo' : '0 resultados';
     return;
   }
 
@@ -44,18 +58,20 @@ function render() {
     desc.className = 'card-desc';
     desc.textContent = p.description;
 
-    const a = document.createElement('a');
-    a.className = 'card-link';
-    a.textContent = 'Explorar plataforma →';
-    a.href = p.url;
-    a.target = '_blank';
-    a.rel = 'noreferrer';
-
-    card.append(top, h, desc, a);
+    const href = safeUrl(p.url);
+    const link = document.createElement(href ? 'a' : 'span');
+    link.className = href ? 'card-link' : 'card-link-unavailable';
+    link.textContent = href ? 'Explorar plataforma →' : 'Enlace no disponible';
+    if (href) {
+      link.href = href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
+    card.append(top, h, desc, link);
     target.append(card);
   }
 
-  status.textContent = `${matches.length} productos disponibles`;
+  status.textContent = `${matches.length} productos disponibles` + (offline ? ' · catálogo de respaldo' : '');
 }
 
 q.addEventListener('input', render);
@@ -66,10 +82,14 @@ fetch('/api/v1/catalog')
     return r.json();
   })
   .then(data => {
+    if (!Array.isArray(data) || !data.every(p => p && typeof p.id === 'string' && typeof p.name === 'string')) throw new Error('Invalid catalog');
     products = data;
+    loaded = true;
     render();
   })
   .catch(() => {
+    offline = true;
+    loaded = true;
     // Fallback integrado directo para resiliencia offline
     products = [
       { id: "judas-experience", name: "The Judas Experience", category: "Música & WebGL", badge: "432 Hz / Three.js", description: "Obra digital interactiva de 5 capítulos, motor armónico 432 Hz y archivo histórico de 300 galaxias.", url: "http://localhost:3000/judas" },
