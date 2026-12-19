@@ -49,7 +49,22 @@
         <a href="https://belentani.es">Belentani Studio</a>
       </div>
     </noscript>
+    <section id="education" hidden aria-labelledby="edu-title">
+      <h2 id="edu-title">Biblioteca abierta</h2>
+      <p>Archivo local · Verifica las licencias y la vigencia de las fuentes antes de reutilizarlas.</p>
+      <form id="edu-form">
+        <input type="search" name="q" maxlength="160" placeholder="Buscar en la biblioteca" aria-label="Buscar en la biblioteca">
+        <select name="type" aria-label="Tipo de recurso">
+          <option value="all">Todo</option><option value="topic">Temas</option><option value="source">Fuentes</option>
+        </select>
+        <button>Buscar</button>
+      </form>
+      <p id="edu-count" role="status"></p>
+      <div id="edu-list"></div>
+      <button id="edu-more" hidden>Mostrar más</button>
+    </section>
   </main>
+  <script src="education.js" defer></script>
 
   <footer class="footer">
     <p>BELENTANI STUDIOS © 2026 · Todos los derechos reservados · Ingeniería de Software, Ciberseguridad y Sonido 432 Hz</p>
