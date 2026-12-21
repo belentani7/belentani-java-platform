@@ -46,6 +46,7 @@ public class CorsConfig {
         ));
         config.setMaxAge(3600L);
 
+        source.registerCorsConfiguration("/api/v1/education", new CorsConfiguration());
         source.registerCorsConfiguration("/api/**", config);
         return new CorsFilter(source);
     }
