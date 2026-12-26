@@ -53,4 +53,4 @@ docker run -p 8080:8080 -e BIND_ADDRESS=0.0.0.0 belentani-java-platform:latest
 ---
 
 ## 📄 License
-Distributed under the **MIT License**. See [LICENSE](LICENSE) for details.
+© BELENTANI · Todos los derechos reservados sobre la obra original. [Condiciones](LICENSE).
